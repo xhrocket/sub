@@ -1,0 +1,375 @@
+
+
+  <!DOCTYPE html>
+  <html lang="zh-CN">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Premium | 全新定制服务</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+      <style>
+          :root {
+              --primary: #6366f1;
+              --secondary: #a855f7;
+              --accent: #f43f5e;
+              --bg: #0f172a;
+              --card-bg: rgba(255, 255, 255, 0.05);
+          }
+  
+          * {
+              margin: 0;
+              padding: 0;
+              box-sizing: border-box;
+              font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+          }
+  
+          body {
+              background-color: var(--bg);
+              background: radial-gradient(circle at top left, #1e1b4b, #0f172a);
+              color: #fff;
+              min-height: 100vh;
+              overflow-x: hidden;
+          }
+  
+          /* 动态背景背景光晕 */
+          body::before {
+              content: "";
+              position: fixed;
+              top: 0; left: 0; width: 100%; height: 100%;
+              background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(99, 102, 241, 0.1), transparent);
+              z-index: -1;
+          }
+  
+          .container {
+              max-width: 1100px;
+              margin: 0 auto;
+              padding: 4rem 20px;
+          }
+  
+          .header {
+              text-align: center;
+              margin-bottom: 5rem;
+          }
+  
+          .top-logo {
+              max-width: 320px;
+              height: auto;
+              margin-bottom: 2rem;
+              filter: drop-shadow(0 0 20px rgba(255,255,255,0.2));
+              animation: float 6s ease-in-out infinite;
+          }
+  
+          @keyframes float {
+              0%, 100% { transform: translateY(0); }
+              50% { transform: translateY(-10px); }
+          }
+  
+          .header h1 {
+              font-size: 3.5rem;
+              background: linear-gradient(to right, #fff, #94a3b8);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              font-weight: 800;
+              margin-bottom: 1rem;
+          }
+  
+          .header p {
+              color: #94a3b8;
+              font-size: 1.2rem;
+              letter-spacing: 1px;
+          }
+  
+          /* 卡片网格 */
+          .price-cards {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+              gap: 2.5rem;
+          }
+  
+          .card {
+              background: var(--card-bg);
+              backdrop-filter: blur(12px);
+              -webkit-backdrop-filter: blur(12px);
+              border: 1px solid rgba(255, 255, 255, 0.1);
+              border-radius: 24px;
+              padding: 3rem 2rem;
+              text-align: center;
+              transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+              position: relative;
+          }
+  
+          .card:hover {
+              transform: translateY(-15px);
+              border-color: var(--primary);
+              box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+              background: rgba(255, 255, 255, 0.08);
+          }
+  
+          .badge {
+              position: absolute;
+              top: 20px;
+              right: 20px;
+              background: var(--primary);
+              font-size: 0.75rem;
+              padding: 4px 12px;
+              border-radius: 20px;
+              text-transform: uppercase;
+              font-weight: bold;
+          }
+  
+          .price-val {
+              font-size: 3.5rem;
+              font-weight: 800;
+              margin: 1.5rem 0;
+              display: block;
+          }
+  
+          .price-val span {
+              font-size: 1.5rem;
+              color: #64748b;
+              text-decoration: line-through;
+              margin-left: 10px;
+          }
+  
+          .feature-list {
+              list-style: none;
+              margin: 2rem 0;
+              text-align: left;
+          }
+  
+          .feature-list li {
+              padding: 10px 0;
+              color: #cbd5e1;
+              display: flex;
+              align-items: center;
+          }
+  
+          .feature-list li::before {
+              content: "\f00c";
+              font-family: "Font Awesome 5 Free";
+              font-weight: 900;
+              margin-right: 12px;
+              color: var(--primary);
+          }
+  
+          /* 现代按钮 */
+          .btn {
+              display: block;
+              width: 100%;
+              padding: 1.2rem;
+              background: #fff;
+              color: #000;
+              text-decoration: none;
+              border-radius: 12px;
+              font-weight: 700;
+              transition: all 0.3s;
+              position: relative;
+              overflow: hidden;
+          }
+  
+          .btn:hover {
+              transform: scale(1.02);
+              background: var(--primary);
+              color: #fff;
+          }
+  
+          /* 推荐卡片特有样式 */
+          .highlight {
+              border: 2px solid var(--primary);
+              background: rgba(99, 102, 241, 0.05);
+          }
+  
+          .highlight .btn {
+              background: var(--primary);
+              color: #fff;
+          }
+  
+          /* 联系区域 */
+          .contact-section {
+              margin-top: 8rem;
+              text-align: center;
+              background: rgba(255,255,255,0.02);
+              padding: 5rem 20px;
+              border-top: 1px solid rgba(255,255,255,0.05);
+          }
+  
+          .email-btn {
+              display: inline-flex;
+              align-items: center;
+              gap: 10px;
+              color: #fff;
+              text-decoration: none;
+              font-size: 1.5rem;
+              margin-top: 2rem;
+              padding: 1rem 2rem;
+              border: 1px solid rgba(255,255,255,0.2);
+              border-radius: 50px;
+              transition: 0.3s;
+          }
+  
+          .email-btn:hover {
+              background: #fff;
+              color: #000;
+          }
+  
+          /* 付款模态框美化 */
+          .modal-mask {
+              position: fixed;
+              inset: 0;
+              background: rgba(0,0,0,0.8);
+              backdrop-filter: blur(10px);
+              display: none;
+              z-index: 1000;
+          }
+  
+          .payment-modal {
+              position: fixed;
+              top: 50%; left: 50%;
+              transform: translate(-50%, -50%);
+              background: #1e293b;
+              padding: 3rem;
+              border-radius: 30px;
+              width: 90%;
+              max-width: 400px;
+              text-align: center;
+              display: none;
+              z-index: 1001;
+              border: 1px solid rgba(255,255,255,0.1);
+          }
+  
+          .countdown {
+              margin-top: 20px;
+              font-weight: bold;
+              color: var(--primary);
+              font-size: 1.2rem;
+          }
+  
+          /* 微信提示 */
+          #weixin-tip {
+              position: fixed;
+              inset: 0;
+              background: #000;
+              z-index: 10000;
+              display: none;
+              padding: 40px;
+          }
+  
+          @media (max-width: 768px) {
+              .header h1 { font-size: 2.2rem; }
+              .price-val { font-size: 2.8rem; }
+          }
+      </style>
+  </head>
+  <body>
+  
+      <div class="container">
+          <header class="header">
+              <img src="/header-logo.gif" alt="Logo" class="top-logo">
+              <h1>选择您的进阶方案</h1>
+              <p>解锁专业功能，开启个性化定制之旅</p>
+          </header>
+  
+          <div class="price-cards">
+              <div class="card">
+                  <span class="badge">Basic</span>
+                  <h3>月度会员</h3>
+                  <div class="price-val">¥20 <span>¥30</span></div>
+                  <ul class="feature-list">
+                      <li>所有基础定制功能</li>
+                      <li>7×24小时在线支持</li>
+                      <li>标准服务器带宽</li>
+                  </ul>
+                  <a href="#" class="btn" onclick="showPaymentModal()">立即开启</a>
+              </div>
+  
+              <div class="card highlight">
+                  <span class="badge" style="background: var(--accent)">Popular</span>
+                  <h3>季度会员</h3>
+                  <div class="price-val">¥55 <span>¥80</span></div>
+                  <ul class="feature-list">
+                      <li>包含月度所有权益</li>
+                      <li>优先响应处理</li>
+                      <li>专属进阶定制模版</li>
+                      <li>高速专用通道</li>
+                  </ul>
+                  <a href="#" class="btn" onclick="showPaymentModal()">立即开启</a>
+              </div>
+  
+              <div class="card">
+                  <span class="badge">Full Access</span>
+                  <h3>年度会员</h3>
+                  <div class="price-val">¥199 <span>¥298</span></div>
+                  <ul class="feature-list">
+                      <li>终极全功能权限</li>
+                      <li>1对1专属技术专家</li>
+                      <li>新功能永久抢先体验</li>
+                      <li>最高优先级通道</li>
+                  </ul>
+                  <a href="#" class="btn" onclick="showPaymentModal()">立即开启</a>
+              </div>
+          </div>
+      </div>
+  
+      <section class="contact-section">
+          <h2>需要帮助？</h2>
+          <p>我们的团队随时为您待命</p>
+          <a href="mailto:xhrocket@gmail.com" class="email-btn">
+              <i class="fas fa-envelope"></i> xhrocket@gmail.com
+          </a>
+      </section>
+  
+      <div id="weixin-tip">
+          <div style="text-align: right; color: #fbbf24; font-size: 1.5rem;">
+              请点击右上角在浏览器打开 <i class="fas fa-arrow-up"></i>
+          </div>
+          <div style="margin-top: 100px; text-align: center;">
+              <i class="fab fa-weixin" style="font-size: 5rem; margin-bottom: 20px; opacity: 0.3;"></i>
+              <h2>微信内无法直接访问</h2>
+              <p style="color: #94a3b8; margin-top: 10px;">请使用系统自带浏览器以获得最佳体验</p>
+          </div>
+      </div>
+  
+      <div class="modal-mask" id="modalMask"></div>
+      <div class="payment-modal" id="paymentModal">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🚀</div>
+          <h3>确认支付</h3>
+          <p style="color: #94a3b8; margin-top: 10px;">即将跳转至加密支付网关<br>请确保金额准确无误</p>
+          <div class="countdown" id="countdown">准备跳转中...</div>
+      </div>
+  
+      <script>
+          // 鼠标跟随光晕效果
+          document.addEventListener('mousemove', e => {
+              document.body.style.setProperty('--mouse-x', e.clientX + 'px');
+              document.body.style.setProperty('--mouse-y', e.clientY + 'px');
+          });
+  
+          function isWeixin() {
+              return /micromessenger/.test(navigator.userAgent.toLowerCase());
+          }
+  
+          if(isWeixin()) {
+              document.getElementById('weixin-tip').style.display = 'block';
+          }
+  
+          function showPaymentModal() {
+              document.getElementById('modalMask').style.display = 'block';
+              document.getElementById('paymentModal').style.display = 'block';
+              
+              let seconds = 5;
+              const cd = document.getElementById('countdown');
+              const timer = setInterval(() => {
+                  seconds--;
+                  cd.innerText = `${seconds}秒后自动安全跳转...`;
+                  if(seconds <= 0) {
+                      clearInterval(timer);
+                      window.location.href = 'https://vip.nomipay.dog/submit/paymeno?pid=50425';
+                  }
+              }, 1000);
+              return false;
+          }
+      </script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"9d8ab1e0bc95411a871ccb02d158106b","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+  </html>
+      
